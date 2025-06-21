@@ -9,10 +9,7 @@ const AnimateInformationCard = () => {
   useAnimateCard(container);
 
   return (
-    <div
-      ref={container}
-      className="-left-30 -top-85 min-w-70 h-78 absolute z-40 w-auto overflow-hidden"
-    >
+    <div ref={container} className="absolute z-40 h-fit w-fit">
       <AboutCard />
       <ContactCard />
     </div>

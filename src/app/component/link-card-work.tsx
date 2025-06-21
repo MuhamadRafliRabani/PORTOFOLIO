@@ -25,9 +25,10 @@ const RecentWork = () => {
     >
       <ScrambleText
         text="RECENT WORK"
+        speed={0.9}
         onMouseEnter={() => showTooltip("Scroll to see more")}
         onMouseLeave={hideTooltip}
-        className="md:h-50 h-30 w-37 block -translate-y-8 font-extralight tracking-widest md:w-60 md:text-sm"
+        className="md:h-50 w-30 block h-20 -translate-y-8 text-xs font-extralight tracking-widest md:w-60 md:text-sm"
       />
       <Image
         src="/image/work.png"

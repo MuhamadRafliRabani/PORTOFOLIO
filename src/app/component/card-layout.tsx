@@ -2,14 +2,13 @@ import { X } from "lucide-react";
 import { CardLayoutProps } from "../libs/Index";
 import useHandleOpen from "../hooks/use-handle-open";
 
-const CardLayout = ({ children, ...props }: CardLayoutProps) => {
-  const id = props.id;
+const CardLayout = ({ children, id, className }: CardLayoutProps) => {
   const { handleOpen, isOpen } = useHandleOpen();
 
   return (
     <div
-      {...props}
-      className={`GT-america border-primary card-info relative inline-block h-fit space-y-2 rounded-lg border p-4 uppercase tracking-wider opacity-0 shadow-sm ${id === "about-card" ? "ms-5 mt-5 w-60" : "min-w-70 w-60"}`}
+      id={id}
+      className={`GT-america border-primary card-info relative inline-block h-fit space-y-2 rounded-lg border p-4 uppercase tracking-wider opacity-0 shadow-sm ${className}`}
     >
       {children}
 

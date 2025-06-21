@@ -6,7 +6,6 @@ import { openCard } from "./context";
 
 export const useAnimateCard = (container: React.RefObject<null>) => {
   const [isOpen] = useAtom(openCard);
-  console.log("🚀 ~ useAnimateCard ~ isOpen:", isOpen);
   const tl = useRef<gsap.core.Timeline | null>(null);
 
   useGSAP(
@@ -26,7 +25,7 @@ export const useAnimateCard = (container: React.RefObject<null>) => {
         if (isOpen.name === "about-card") {
           tl.current
             .to(contactCard, {
-              translateY: 200,
+              yPercent: 100,
               display: "block",
               duration: 0.65,
               ease: "power4.inOut",
@@ -34,7 +33,7 @@ export const useAnimateCard = (container: React.RefObject<null>) => {
             .to(
               aboutCard,
               {
-                translateY: 0,
+                yPercent: -140,
                 opacity: 1,
                 duration: 0.65,
                 display: "block",
@@ -47,7 +46,7 @@ export const useAnimateCard = (container: React.RefObject<null>) => {
         if (isOpen.name === "contact-card") {
           tl.current
             .to(aboutCard, {
-              translateY: 200,
+              yPercent: 100,
               display: "block",
               opacity: 0,
               duration: 0.65,
@@ -56,7 +55,7 @@ export const useAnimateCard = (container: React.RefObject<null>) => {
             .to(
               contactCard,
               {
-                translateY: -200,
+                translateY: -140,
                 display: "block",
                 opacity: 1,
                 duration: 0.65,
@@ -68,7 +67,7 @@ export const useAnimateCard = (container: React.RefObject<null>) => {
       } else {
         // Jika Menutup Semua Kartu
         tl.current.to([aboutCard, contactCard], {
-          translateY: 200,
+          yPercent: 100,
           display: "none",
           opacity: 0,
           duration: 0.8,

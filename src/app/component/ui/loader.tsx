@@ -277,7 +277,7 @@ export default function MoodSelector() {
               />
               <ScrambleText
                 text={mode.name}
-                speed={25}
+                speed={0.9}
                 className="tracking-wide"
               />
             </button>
@@ -286,6 +286,8 @@ export default function MoodSelector() {
           <ScrambleText
             text="Connecting to the database..."
             style={{ opacity: 0 }}
+            speed={0.9}
+            duration={1}
             className="status GT-america -translate-1/2 fixed left-1/2 top-1/2 whitespace-nowrap text-xs"
           />
         </div>

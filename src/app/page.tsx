@@ -29,7 +29,7 @@ function Home() {
   return (
     <section ref={appRef} className="max-w-screen max-h-screen overflow-hidden">
       <div className="max-w-325 relative m-auto my-5 grid h-[95dvh] w-full grid-cols-1 grid-rows-2 items-end md:h-[93svh]">
-        <div className="introduce translate-y-25 ms-5 inline-block w-fit px-4 md:ms-10 md:translate-y-0">
+        <div className="introduce ms-5 inline-block w-fit translate-y-20 px-4 text-base md:ms-10 md:translate-y-0">
           <LineSplitText text="Hey there! Ready to craft an amazing digital experience with me? ✨" />
         </div>
 

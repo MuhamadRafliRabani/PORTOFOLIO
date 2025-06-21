@@ -6,24 +6,36 @@ import { ScrambleText } from "./ui/scrumble-text";
 
 const ContactCard = () => {
   return (
-    <CardLayout id="contact-card">
+    <CardLayout id="contact-card" className="w-50">
       <p className="block text-sm">CONTACT</p>
       <form action="">
         <ContactMe />
 
         <div className="flex flex-wrap items-center justify-center gap-2">
-          <div className="border-second flex grow basis-1/3 items-center space-x-2 rounded-md border p-3 text-xs">
+          <div className="border-second flex grow basis-1/3 items-center space-x-2 rounded-md border p-3">
             <Linkedin className="size-3" />
-            <ScrambleText text="LINKEDIN" className="mx-auto" />
+            <ScrambleText
+              text="LINKEDIN"
+              className="mx-auto text-xs md:text-base"
+              speed={0.9}
+            />
           </div>
           <div className="border-second flex grow basis-1/3 items-center space-x-2 rounded-md border p-3 text-xs">
             <Instagram className="size-3" />
-            <ScrambleText text="INSTAGRAM" className="mx-auto" />
+            <ScrambleText
+              text="INSTAGRAM"
+              className="mx-auto text-xs md:text-base"
+              speed={0.9}
+            />
           </div>
           <div className="border-second flex basis-full items-center space-x-2 rounded-md border p-3 text-xs">
             <Youtube className="size-4" />
 
-            <ScrambleText text="YOUTUBE" className="mx-auto" />
+            <ScrambleText
+              text="YOUTUBE"
+              className="mx-auto text-xs md:text-base"
+              speed={0.9}
+            />
           </div>
         </div>
       </form>

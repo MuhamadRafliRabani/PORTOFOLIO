@@ -49,7 +49,7 @@ const PortofiloCard = ({ projectRef }: PortofiloCardProps) => {
     <div
       ref={projectRef}
       style={{ transform: "translateX(1500px)", opacity: 0 }}
-      className="z-90 absolute inset-2 w-full bg-[var(--bg-background)] px-4 pt-40 md:px-0 md:pt-5"
+      className="z-90 pt-15 absolute inset-2 w-full px-4 md:bg-[var(--bg-background)] md:px-0 md:pt-5"
     >
       <Splide
         ref={splideRef}
@@ -68,7 +68,7 @@ const PortofiloCard = ({ projectRef }: PortofiloCardProps) => {
         ))}
       </Splide>
 
-      <div className="z-99 bottom-30 absolute inset-x-0 flex w-full items-center justify-between px-6 text-white md:bottom-0 md:px-0">
+      <div className="z-99 absolute inset-x-0 bottom-5 flex w-full items-center justify-between px-6 text-white md:bottom-0 md:px-0">
         <div className="space-x-4">
           <button
             onClick={handlePrevSlide}

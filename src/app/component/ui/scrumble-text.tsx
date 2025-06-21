@@ -9,7 +9,7 @@ gsap.registerPlugin(ScrambleTextPlugin);
 export const ScrambleText = ({
   text,
   duration = 0.35,
-  chars = "ABCASDASDA",
+  chars = "abcdefgjklmnoprstuwxyz123456789",
   speed = 25,
   revealDelay = 0.1,
   ...props
