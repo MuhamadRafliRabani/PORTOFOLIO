@@ -22,7 +22,7 @@ export const portpfolio: ProjectInfo[] = [
       name: "dpxstore.id",
       link: "https://dpxstore.id/",
     },
-    video: "xavier-bostton.mp4",
+    video: "dpxstore.mp4",
   },
 
   {
@@ -66,6 +66,6 @@ export const portpfolio: ProjectInfo[] = [
       name: "ANFLIX",
       link: "https://anflix.vercel.app/",
     },
-    video: "xavier-bostton.mp4",
+    video: "Anflix.mp4",
   },
 ];
