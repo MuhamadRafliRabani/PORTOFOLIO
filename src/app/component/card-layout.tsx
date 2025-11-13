@@ -17,7 +17,7 @@ const CardLayout = ({ children, id, className }: CardLayoutProps) => {
         }
         className="absolute right-1 top-1 cursor-pointer"
       >
-        <X className="size-6 rounded-full stroke-1" />
+        <X className="sm:size-7.5 xl:size-6.5 size-6 rounded-full stroke-1" />
       </button>
     </div>
   );

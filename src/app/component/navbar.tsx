@@ -12,7 +12,7 @@ const Navbar = () => {
           <AlignStartHorizontal className="size-6 -rotate-90 sm:size-8" />
           <ScrambleText
             text="RAFLI RABANI [NR]"
-            className="whitespace-nowrap font-medium tracking-widest"
+            className="sm:text-md whitespace-nowrap font-medium tracking-widest"
             duration={0.2}
             chars="___----___"
             speed={25}
@@ -30,7 +30,7 @@ const Navbar = () => {
           <span className="inline-block size-1.5 rounded-full bg-red-500 sm:size-2"></span>
           <ScrambleText
             text="AVAILABLE FOR WORK"
-            className="font-medium tracking-widest"
+            className="sm:text-md font-medium tracking-widest"
             speed={25}
             chars="ABSCASDA"
             revealDelay={0.2}

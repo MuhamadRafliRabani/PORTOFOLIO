@@ -16,11 +16,11 @@ function Home() {
 
   return (
     <section ref={appRef} className="h-screen w-screen overflow-hidden">
-      <div className="flex h-full w-full flex-col justify-between p-4">
+      <div className="flex h-full w-full flex-col justify-between p-4 xl:p-8">
         <div className="opacity-0"></div>
         {/* transalte 40 to 20  */}
         <div className="translate-y-40 px-4">
-          <div className="introduce overflWow-hidden max-w-45 block text-wrap uppercase tracking-wider">
+          <div className="introduce overflWow-hidden max-w-45 sm:max-w-55 block text-wrap uppercase tracking-wider sm:text-xl">
             <p>
               Hey there! Ready to craft an amazing digital experience with me?
               ✨
@@ -28,7 +28,7 @@ function Home() {
           </div>
         </div>
 
-        <div className="relative flex items-center justify-between">
+        <div className="relative mb-2 flex items-center justify-between sm:mb-5">
           <LinkCardWork />
 
           <CircleNav />

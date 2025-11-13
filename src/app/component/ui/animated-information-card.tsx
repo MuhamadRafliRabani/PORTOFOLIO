@@ -11,7 +11,7 @@ const AnimateInformationCard = () => {
   return (
     <div
       ref={container}
-      className="absolute -top-[300%] right-0 z-10 h-80 w-auto"
+      className="sm:h-100 xl:h-90 absolute -top-[300%] right-0 z-10 h-80 w-auto"
     >
       <AboutCard />
       <ContactCard />

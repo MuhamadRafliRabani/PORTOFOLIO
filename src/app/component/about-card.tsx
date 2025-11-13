@@ -5,18 +5,20 @@ const AboutCard = () => {
   return (
     <CardLayout
       id="about-card"
-      className="GT-america border-primary card-info translate-y-100 relative ms-auto inline-block h-full max-w-60 space-y-2 rounded-lg border p-4 uppercase tracking-wider opacity-0 shadow-sm"
+      className="GT-america border-primary card-info translate-y-100 sm:max-w-75 xl:max-w-65 relative ms-auto inline-block h-full max-w-60 space-y-2 rounded-lg border p-4 uppercase tracking-wider opacity-0 shadow-sm sm:h-full"
     >
       <Image
         src="/image/profil.jpg"
-        className="absolute -left-5 -top-5 z-40 size-16 rounded-full border border-white object-cover object-top"
+        className="sm:size-19 xl:size-18 absolute -left-5 -top-5 z-40 size-16 rounded-full border border-white object-cover object-top"
         width={64}
         height={64}
         alt="PROFIL IMAGE"
       />
 
-      <p className="text-primary pt-10 text-xs">MUHAMAD RAFLI RABANI</p>
-      <div className="space-y-1.5 text-[10px] font-medium">
+      <p className="text-primary pt-10 text-xs sm:pt-14 sm:text-lg xl:text-sm">
+        MUHAMAD RAFLI RABANI
+      </p>
+      <div className="text-xxs space-y-1.5 font-medium sm:text-sm xl:text-xs">
         <p>Combining design expertise with Webflow development.</p>
         <p>
           Specialized in crafting experience-driven websites that stand out

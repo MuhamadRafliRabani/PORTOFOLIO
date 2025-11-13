@@ -57,12 +57,12 @@ const CircleNav = () => {
   return (
     <div
       style={{ transform: `translateY(300px)` }}
-      className="item z-99 relative mb-5 inline-block -translate-x-7"
+      className="item z-99 relative mb-5 inline-block w-fit -translate-x-7 sm:-translate-x-12"
     >
       {/* Lingkaran navigasi */}
       <span
         id="circle-nav"
-        className="border-primary size-16.5 relative m-3.5 flex items-center justify-center rounded-full border"
+        className="border-primary size-16.5 sm:size-23 relative m-3.5 flex items-center justify-center rounded-full border"
       >
         <span
           ref={rotateRef}
@@ -83,7 +83,7 @@ const CircleNav = () => {
             rotateTo(angle);
             action();
           }}
-          className={`absolute ${position} z-70 text-sx cursor-pointer font-extralight tracking-wider`}
+          className={`absolute ${position} z-70 text-sx sm:text-md cursor-pointer font-extralight tracking-wider`}
         />
       ))}
     </div>
