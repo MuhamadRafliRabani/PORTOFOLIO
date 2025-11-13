@@ -6,7 +6,10 @@ import { ScrambleText } from "./ui/scrumble-text";
 
 const ContactCard = () => {
   return (
-    <CardLayout id="contact-card" className="w-50">
+    <CardLayout
+      id="contact-card"
+      className="GT-america border-primary card-info translate-y-100 max-w-70 relative inline-block h-fit space-y-2 rounded-lg border p-4 uppercase tracking-wider opacity-0 shadow-sm"
+    >
       <p className="block text-sm">CONTACT</p>
       <form action="">
         <ContactMe />

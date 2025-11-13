@@ -3,7 +3,10 @@ import CardLayout from "./card-layout";
 
 const AboutCard = () => {
   return (
-    <CardLayout id="about-card">
+    <CardLayout
+      id="about-card"
+      className="GT-america border-primary card-info translate-y-100 relative ms-auto inline-block h-full max-w-60 space-y-2 rounded-lg border p-4 uppercase tracking-wider opacity-0 shadow-sm"
+    >
       <Image
         src="/image/profil.jpg"
         className="absolute -left-5 -top-5 z-40 size-16 rounded-full border border-white object-cover object-top"

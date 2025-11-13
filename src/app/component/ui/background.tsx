@@ -1,6 +1,6 @@
 const Background = () => {
   return (
-    <div className="fixed inset-x-3 inset-y-2 right-1 -z-10 overflow-hidden rounded-xl md:inset-4">
+    <div className="fixed inset-3 -z-50 overflow-hidden rounded-xl">
       <svg
         width="2567"
         height="1028"

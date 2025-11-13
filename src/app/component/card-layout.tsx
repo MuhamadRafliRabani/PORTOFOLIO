@@ -6,10 +6,7 @@ const CardLayout = ({ children, id, className }: CardLayoutProps) => {
   const { handleOpen, isOpen } = useHandleOpen();
 
   return (
-    <div
-      id={id}
-      className={`GT-america border-primary card-info relative inline-block h-fit space-y-2 rounded-lg border p-4 uppercase tracking-wider opacity-0 shadow-sm ${className}`}
-    >
+    <div id={id} className={` ${className}`}>
       {children}
 
       <button

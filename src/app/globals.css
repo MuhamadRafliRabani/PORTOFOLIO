@@ -33,6 +33,10 @@
   --color-text: #f3f3f3;
   --stroke-muted: #f3f3f3;
   --fill-muted: #f3f3f3;
+  --text-xxs: 0.625rem;
+  --text-xss: 0.5rem;
+  --text-sx: 0.8rem;
+  --text-md: 1.05rem;
 }
 
 [data-theme="sky"] {

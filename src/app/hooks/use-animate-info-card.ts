@@ -33,7 +33,7 @@ export const useAnimateCard = (container: React.RefObject<null>) => {
             .to(
               aboutCard,
               {
-                yPercent: -140,
+                yPercent: -130,
                 opacity: 1,
                 duration: 0.65,
                 display: "block",
@@ -55,13 +55,13 @@ export const useAnimateCard = (container: React.RefObject<null>) => {
             .to(
               contactCard,
               {
-                translateY: -140,
+                yPercent: -310,
                 display: "block",
                 opacity: 1,
                 duration: 0.65,
                 ease: "power4.inOut",
               },
-              "-=0.3",
+              "-=0.1",
             );
         }
       } else {

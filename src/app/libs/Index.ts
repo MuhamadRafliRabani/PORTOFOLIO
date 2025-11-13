@@ -42,6 +42,7 @@ export interface ProjectInfo {
   description: DescriptionItem[];
   website: Website;
   video: string;
+  project_web: string;
 }
 
 export type themeOption = "night" | "sky" | "spring";

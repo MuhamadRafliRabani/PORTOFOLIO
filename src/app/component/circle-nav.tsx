@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef } from "react";
-import AnimateInformationCard from "./ui/animated-information-card";
 import { ScrambleText } from "./ui/scrumble-text";
 import useHandleOpen from "../hooks/use-handle-open";
 import { useHandleScrollToBottom } from "../hooks/useScrollByClick";
@@ -58,12 +57,12 @@ const CircleNav = () => {
   return (
     <div
       style={{ transform: `translateY(300px)` }}
-      className="item z-99 relative mb-2 me-7 inline-block md:-mb-8 md:me-4"
+      className="item z-99 relative mb-5 inline-block -translate-x-7"
     >
       {/* Lingkaran navigasi */}
       <span
         id="circle-nav"
-        className="border-primary relative m-3.5 flex size-20 items-center justify-center rounded-full border md:size-28"
+        className="border-primary size-16.5 relative m-3.5 flex items-center justify-center rounded-full border"
       >
         <span
           ref={rotateRef}
@@ -84,11 +83,9 @@ const CircleNav = () => {
             rotateTo(angle);
             action();
           }}
-          className={`absolute ${position} z-70 cursor-pointer text-xs font-extralight tracking-wider md:text-sm`}
+          className={`absolute ${position} z-70 text-sx cursor-pointer font-extralight tracking-wider`}
         />
       ))}
-
-      <AnimateInformationCard />
     </div>
   );
 };

@@ -21,20 +21,20 @@ const RecentWork = () => {
     <div
       onClick={() => useHandleScrollToBottom()}
       style={{ transform: `translateY(300px)` }}
-      className="item ms-2 cursor-pointer space-y-2 md:ms-0"
+      className="item w-30 ms-2 flex h-20 cursor-pointer flex-col space-y-2 text-sm"
     >
       <ScrambleText
         text="RECENT WORK"
         speed={0.9}
         onMouseEnter={() => showTooltip("Scroll to see more")}
         onMouseLeave={hideTooltip}
-        className="md:h-50 w-30 block h-20 -translate-y-8 text-xs font-extralight tracking-widest md:w-60 md:text-sm"
+        className="block -translate-y-7 font-medium tracking-widest"
       />
       <Image
         src="/image/work.png"
         fill
         alt="project"
-        className="rounded-md border border-white object-cover object-left"
+        className="h-full w-full rounded-md border border-white object-cover object-left"
         onMouseEnter={() => showTooltip("Preview Project")}
         onMouseLeave={hideTooltip}
       />

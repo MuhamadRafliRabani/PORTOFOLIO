@@ -142,7 +142,7 @@ const Globe = () => (
       gl.setClearColor(0x000000, 0);
     }}
     gl={{ alpha: true }}
-    className="globe max-h-115 h-full -translate-y-5 bg-transparent md:-translate-y-12"
+    className="globe max-h-3/4"
   >
     <ambientLight intensity={0} />
     <directionalLight position={[10, 10, 5]} intensity={0} />

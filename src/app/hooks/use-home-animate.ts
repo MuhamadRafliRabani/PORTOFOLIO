@@ -55,23 +55,23 @@ export const useHomeAnimations = (
           0,
         );
 
-        if (navbar) {
-          tl.fromTo(
-            navbar,
-            {
-              y: 0,
-              opacity: 1,
-            },
-            {
-              y: -300,
-              opacity: 0,
-              duration: 1,
-              ease: "power3.out",
-              delay: 0.8,
-            },
-            "<=0.5",
-          );
-        }
+        // if (navbar) {
+        //   tl.fromTo(
+        //     navbar,
+        //     {
+        //       y: 0,
+        //       opacity: 1,
+        //     },
+        //     {
+        //       y: -300,
+        //       opacity: 0,
+        //       duration: 1,
+        //       ease: "power3.out",
+        //       delay: 0.8,
+        //     },
+        //     "<=0.5",
+        //   );
+        // }
 
         tl.to(
           projectRef.current,
@@ -104,17 +104,17 @@ export const useHomeAnimations = (
           0,
         );
 
-        if (navbar) {
-          tl.to(
-            navbar,
-            {
-              y: 0,
-              opacity: 1,
-              duration: 0.8,
-            },
-            "<=0.5",
-          );
-        }
+        // if (navbar) {
+        //   tl.to(
+        //     navbar,
+        //     {
+        //       y: 0,
+        //       opacity: 1,
+        //       duration: 0.8,
+        //     },
+        //     "<=0.5",
+        //   );
+        // }
 
         tl.to(
           projectRef.current,
@@ -143,23 +143,23 @@ export const useHomeAnimations = (
         },
       });
 
-      if (navbar) {
-        tl.fromTo(
-          navbar,
-          {
-            y: 0,
-            opacity: 1,
-          },
-          {
-            y: -300,
-            opacity: 0,
-            duration: 1,
-            ease: "power3.out",
-            delay: 0.8,
-          },
-          0,
-        );
-      }
+      // if (navbar) {
+      //   tl.fromTo(
+      //     navbar,
+      //     {
+      //       y: 0,
+      //       opacity: 1,
+      //     },
+      //     {
+      //       y: -300,
+      //       opacity: 0,
+      //       duration: 1,
+      //       ease: "power3.out",
+      //       delay: 0.8,
+      //     },
+      //     0,
+      //   );
+      // }
 
       tl.fromTo(
         ELEMENTS_TO_FADE,
