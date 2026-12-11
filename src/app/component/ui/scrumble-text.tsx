@@ -1,53 +1,49 @@
 "use client";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
-import { ScrambleTextProps } from "../../libs/Index";
 import ScrambleTextPlugin from "gsap/ScrambleTextPlugin";
+import { ScrambleTextProps } from "../../libs/Index";
 
 gsap.registerPlugin(ScrambleTextPlugin);
 
+// Satu gaya scramble untuk seluruh web: huruf kapital + angka,
+// berganti cepat lalu terbuka dari kiri ke kanan.
+const CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+
 export const ScrambleText = ({
   text,
-  duration = 0.35,
-  chars = "abcdefgjklmnoprstuwxyz123456789",
-  speed = 25,
-  revealDelay = 0.1,
+  duration = 0.6,
+  chars = CHARS,
+  speed = 0.6,
+  revealDelay = 0.15,
+  className = "",
+  onMouseEnter,
   ...props
 }: ScrambleTextProps) => {
-  const elRef = useRef<HTMLSpanElement>(null!);
+  const el = useRef<HTMLSpanElement>(null);
 
-  const playScramble = () => {
-    if (!elRef.current) return;
-    gsap.to(elRef.current, {
-      scrambleText: {
-        text,
-        chars,
-        speed,
-        revealDelay,
-      },
+  const play = () => {
+    if (!el.current) return;
+    gsap.to(el.current, {
+      scrambleText: { text, chars, speed, revealDelay, tweenLength: false },
       duration,
       ease: "none",
+      overwrite: true,
     });
   };
 
-  useEffect(() => {
-    playScramble();
-  }, [text]);
-
-  useEffect(() => {
-    gsap.fromTo(
-      elRef.current,
-      { opacity: 0, scale: 1.02 },
-      { opacity: 1, scale: 1, duration: 0.8, ease: "expo.out" },
-    );
-  }, []);
+  // main sekali saat teks berubah / pertama tampil
+  useEffect(play, [text]);
 
   return (
     <span
-      ref={elRef}
+      ref={el}
       {...props}
-      onMouseEnter={playScramble}
-      style={{ display: "inline-block" }}
+      onMouseEnter={(e) => {
+        play();
+        onMouseEnter?.(e);
+      }}
+      className={`inline-block ${className}`}
     >
       {text}
     </span>

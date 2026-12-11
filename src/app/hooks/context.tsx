@@ -13,4 +13,5 @@ export const tooltipsText = atom("");
 
 export const animateReveleDone = atom<boolean>(false);
 
+// panel Work sedang terbuka?
 export const openPorto = atom<boolean>(false);

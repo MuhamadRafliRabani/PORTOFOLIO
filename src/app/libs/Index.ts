@@ -5,7 +5,7 @@ export interface CardLayoutProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 export interface ScrambleTextProps
-  extends React.HTMLAttributes<HTMLDivElement> {
+  extends React.HTMLAttributes<HTMLSpanElement> {
   text: string;
   speed?: number;
   duration?: number;
@@ -51,7 +51,8 @@ export type haveMoodOption = "true" | "false";
 export interface TypeDataTheme {
   name: themeOption;
   deg: number;
-  className: string;
+  className: string; // posisi label di sekitar jam
+  tilt: string; // kemiringan label supaya sejajar lengkung jam
 }
 
 export interface HocInterface {

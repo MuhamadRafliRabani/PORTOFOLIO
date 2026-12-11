@@ -1,13 +1,19 @@
-export const useHandleScrollToBottom = () => {
-  window.scrollTo({
-    top: document.body.scrollHeight,
-    behavior: "smooth",
-  });
-};
+import { useLenis } from "lenis/react";
 
-export const useHandleScrollToTop = () => {
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth",
-  });
+/*
+ * Scroll halus ke sebuah elemen ("#work") atau posisi (0 = paling atas).
+ * Memakai Lenis supaya tidak bentrok dengan smooth scroll yang sudah jalan.
+ */
+export const useScrollTo = () => {
+  const lenis = useLenis();
+
+  return (target: string | number) => {
+    if (lenis) {
+      lenis.scrollTo(target, { duration: 1.2 });
+    } else if (typeof target === "number") {
+      window.scrollTo({ top: target, behavior: "smooth" });
+    } else {
+      document.querySelector(target)?.scrollIntoView({ behavior: "smooth" });
+    }
+  };
 };

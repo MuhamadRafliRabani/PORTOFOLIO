@@ -1,46 +1,51 @@
 "use client";
+import { useRef } from "react";
 import CircleNav from "./component/circle-nav";
 import LinkCardWork from "./component/link-card-work";
-import OptionColor from "./component/ui/option-color";
-import { useRef } from "react";
-import { useHomeAnimations } from "./hooks/use-home-animate";
-import MoodSelector from "./component/ui/loader";
 import Portofilo from "./component/portofilo";
+import OptionColor from "./component/ui/option-color";
+import MoodSelector from "./component/ui/loader";
 import AnimateInformationCard from "./component/ui/animated-information-card";
+import { useHomeAnimations } from "./hooks/use-home-animate";
 
 function Home() {
-  const appRef = useRef<HTMLDivElement>(null);
-  const projectRef = useRef<HTMLDivElement>(null);
+  const projectRef = useRef<HTMLElement>(null);
 
-  useHomeAnimations(appRef, projectRef);
+  useHomeAnimations(projectRef);
 
+  // Satu layar penuh, halaman tidak di-scroll.
+  // Work dibuka sebagai panel di atas beranda lewat tombol WORK / Recent Work.
   return (
-    <section ref={appRef} className="h-screen w-screen overflow-hidden">
-      <div className="flex h-full w-full flex-col justify-between p-4 xl:p-8">
-        <div className="opacity-0"></div>
-        {/* transalte 40 to 20  */}
-        <div className="translate-y-40 px-4">
-          <div className="introduce overflWow-hidden max-w-45 sm:max-w-55 block text-wrap uppercase tracking-wider sm:text-xl">
-            <p>
+    <main className="relative h-svh w-full overflow-hidden">
+      <section className="h-full">
+        {/* pt = ruang untuk navbar yang fixed di atas */}
+        <div className="flex h-full flex-col px-4 pb-4 pt-24 md:px-8 md:pb-8 md:pt-28">
+          {/*
+          Intro:
+          - HP & tablet: di bawah globe, tepat di atas baris menu bawah
+          - desktop (lg): di kiri, tengah layar
+        */}
+          <div className="introduce mb-8 mt-auto px-2 lg:my-auto lg:ps-8">
+            <p className="text-lead max-w-[14em] text-balance uppercase tracking-wider">
               Hey there! Ready to craft an amazing digital experience with me?
               ✨
             </p>
           </div>
+
+          {/* Baris bawah: recent work (kiri), navigasi lingkaran (kanan) */}
+          <div className="relative flex items-end justify-between">
+            <LinkCardWork />
+            <CircleNav />
+            <AnimateInformationCard />
+          </div>
         </div>
 
-        <div className="relative mb-2 flex items-center justify-between sm:mb-5">
-          <LinkCardWork />
+        <MoodSelector />
+      </section>
 
-          <CircleNav />
-
-          <AnimateInformationCard />
-        </div>
-      </div>
       <Portofilo projectRef={projectRef} />
       <OptionColor />
-
-      <MoodSelector />
-    </section>
+    </main>
   );
 }
 

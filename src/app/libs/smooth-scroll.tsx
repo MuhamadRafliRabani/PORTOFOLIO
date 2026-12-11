@@ -1,30 +1,11 @@
 "use client";
-import { LenisRef, ReactLenis } from "lenis/react";
-import { ReactNode, useEffect, useRef } from "react";
+import { ReactLenis } from "lenis/react";
+import { ReactNode } from "react";
 
+// Smooth scroll ringan: terasa seperti scroll biasa, hanya sedikit lebih halus.
 export default function SmoothScroll({ children }: { children: ReactNode }) {
-  const lenisRef = useRef<LenisRef>(null);
-
-  useEffect(() => {
-    function update(time: number) {
-      lenisRef.current?.lenis?.raf(time);
-    }
-
-    const rafId = requestAnimationFrame(update);
-
-    return () => cancelAnimationFrame(rafId);
-  }, []);
-
   return (
-    <ReactLenis
-      root
-      options={{
-        duration: 1.55,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        smoothWheel: true,
-      }}
-      ref={lenisRef}
-    >
+    <ReactLenis root options={{ lerp: 0.12, smoothWheel: true }}>
       {children}
     </ReactLenis>
   );

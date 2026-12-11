@@ -33,10 +33,23 @@
   --color-text: #f3f3f3;
   --stroke-muted: #f3f3f3;
   --fill-muted: #f3f3f3;
-  --text-xxs: 0.625rem;
-  --text-xss: 0.5rem;
-  --text-sx: 0.8rem;
-  --text-md: 1.05rem;
+
+  /*
+   * Skala teks fluid. Cukup pakai 4 ukuran ini di seluruh web:
+   * otomatis kecil di HP dan membesar halus sampai desktop,
+   * jadi tidak perlu lagi sm:text-.. md:text-.. xl:text-..
+   *
+   *   text-caption  10 → 12px  keterangan kecil
+   *   text-label    12 → 15px  menu, tombol, judul kartu
+   *   text-body     13 → 16px  paragraf
+   *   text-lead     14 → 20px  kalimat intro
+   *   text-title    28 → 64px  judul besar (daftar proyek)
+   */
+  --text-caption: clamp(0.625rem, 0.58rem + 0.15vw, 0.75rem);
+  --text-label: clamp(0.75rem, 0.68rem + 0.25vw, 0.9375rem);
+  --text-body: clamp(0.8125rem, 0.75rem + 0.25vw, 1rem);
+  --text-lead: clamp(0.875rem, 0.75rem + 0.5vw, 1.25rem);
+  --text-title: clamp(1.75rem, 1rem + 3vw, 4rem);
 }
 
 [data-theme="sky"] {
@@ -50,11 +63,17 @@
   --border-background: #a87d4d;
   --bg-secondary: #fefefe;
   --border-secondary: #a87d4d;
-  --gradient-stop-1: #d0ecf5;
-  --gradient-stop-2: ##1e92e8;
-  --gradient-stop-3: ##1965ae;
+  /* cahaya latar: biru tua keunguan, kontras dengan latar biru (seperti ungu di tema night) */
+  /* cahaya latar (component/ui/background.tsx) */
+  --glow-main: rgb(58 40 190 / 0.08);
+  --glow-soft: rgb(196 184 255 / 0.05);
+  --gradient-stop-1: #c4b8ff;
+  --gradient-stop-2: #3a3fd0;
+  --gradient-stop-3: #2b1f9a;
   --gradient-black-hole-1: #1e92e8;
   --gradient-black-hole-2: #d0ecf5;
+  --selection-bg: #d0ecf5;
+  --selection-text: #1965ae;
 }
 
 [data-theme="night"] {
@@ -70,11 +89,16 @@
   --border-background: #161616;
   --bg-secondary: #dbdbdb;
   --border-secondary: #dbdbdb;
+  /* cahaya latar (component/ui/background.tsx) */
+  --glow-main: rgb(75 75 223 / 0.09);
+  --glow-soft: rgb(170 170 255 / 0.08);
   --gradient-stop-1: #aaaaff;
   --gradient-stop-2: #4b4bdf;
   --gradient-stop-3: #2a2adb;
   --gradient-black-hole-1: #161616;
   --gradient-black-hole-2: #aaaaff;
+  --selection-bg: #9d84ff;
+  --selection-text: #161616;
 }
 
 [data-theme="spring"] {
@@ -90,11 +114,17 @@
   --border-background: #d3e789;
   --bg-secondary: #748420;
   --border-secondary: #748420;
-  --gradient-stop-1: #fcffc1;
-  --gradient-stop-2: #ffe893;
-  --gradient-stop-3: #fff9bf;
+  /* cahaya latar: hijau zaitun, kontras dengan latar hijau muda */
+  /* cahaya latar (component/ui/background.tsx) */
+  --glow-main: rgb(95 116 18 / 0.07);
+  --glow-soft: rgb(255 243 107 / 0.1);
+  --gradient-stop-1: #fff36b;
+  --gradient-stop-2: #8ea82a;
+  --gradient-stop-3: #5f7412;
   --gradient-black-hole-1: #d3e789;
   --gradient-black-hole-2: #f4ffc3;
+  --selection-bg: #748420;
+  --selection-text: #f4ffc3;
 }
 
 .gradient-stop-1 {
@@ -109,6 +139,36 @@
 
 .radio {
   @apply inline-block size-2 cursor-pointer rounded-full border;
+}
+
+/*
+ * Tab tema menyatu dengan bingkai:
+ * dua potongan kecil di atas & bawah tab dengan sudut cekung,
+ * warnanya sama dengan bingkai (--bg-primary).
+ */
+.theme-tab::before,
+.theme-tab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 0.5rem;
+  height: 0.5rem;
+}
+.theme-tab::before {
+  bottom: 100%;
+  background: radial-gradient(
+    circle at 100% 0,
+    transparent 0.5rem,
+    var(--bg-primary) calc(0.5rem + 0.5px)
+  );
+}
+.theme-tab::after {
+  top: 100%;
+  background: radial-gradient(
+    circle at 100% 100%,
+    transparent 0.5rem,
+    var(--bg-primary) calc(0.5rem + 0.5px)
+  );
 }
 
 @font-face {
@@ -257,4 +317,23 @@ body {
 
 canvas {
   background-color: transparent !important;
+}
+
+/*
+ * Efek ganti tema: browser memotret tampilan lama & baru.
+ * Animasi bawaan dimatikan; lingkaran reveal dijalankan dari useHandleTheme
+ * supaya bisa mulai dari tombol yang diklik.
+ */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* sembunyikan scrollbar tapi tetap bisa di-scroll */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

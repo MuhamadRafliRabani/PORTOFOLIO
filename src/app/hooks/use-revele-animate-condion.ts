@@ -8,7 +8,7 @@ export const useReveleAnimateCondion = () => {
 };
 
 export const useOpenPorto = () => {
-  const [open, isOpen] = useAtom(openPorto);
+  const [open, setOpen] = useAtom(openPorto);
 
-  return { open, isOpen };
+  return { open, setOpen };
 };

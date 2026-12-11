@@ -1,304 +1,69 @@
 "use client";
 import { useEffect } from "react";
 import { gsap } from "@/app/libs/gsap-configure";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import {
-  useOpenPorto,
-  useReveleAnimateCondion,
-} from "./use-revele-animate-condion";
+import { useOpenPorto } from "./use-revele-animate-condion";
 
-gsap.registerPlugin(ScrollTrigger);
-
+/*
+ * Animasi buka / tutup panel Work.
+ * Panel hanya dibuka lewat klik (WORK / Recent Work), bukan lewat scroll:
+ * 1. panel "terbuka" dari bawah ke atas (clip-path), globe meredup
+ * 2. judul, baris proyek, dan footer muncul berurutan
+ * Tutup = kebalikannya.
+ */
 export const useHomeAnimations = (
-  appRef: React.RefObject<HTMLDivElement | null>,
-  projectRef: React.RefObject<HTMLDivElement | null>,
+  projectRef: React.RefObject<HTMLElement | null>,
 ) => {
-  const { status } = useReveleAnimateCondion();
-  const { open } = useOpenPorto();
+  const { open, setOpen } = useOpenPorto();
 
   useEffect(() => {
-    if (!status) return;
-    if (!appRef.current || !projectRef?.current) return;
+    const panel = projectRef.current;
+    if (!panel) return;
 
-    const item = gsap.utils.toArray<HTMLElement>(".item");
-    const navbar = item.find((el) => el.classList.contains("navbar"));
-    const ELEMENTS_TO_FADE = item.filter(
-      (el) => !el.classList.contains("navbar"),
-    );
+    // panel sudah tersembunyi (mis. saat halaman baru dimuat): tidak perlu animasi tutup
+    if (!open && panel.style.visibility === "hidden") return;
 
-    const mm = gsap.matchMedia();
+    const items = panel.querySelectorAll("header, li, footer");
+    const tl = gsap.timeline({ defaults: { ease: "power3.inOut" } });
 
-    // =======================
-    // MOBILE (max-width: 768px)
-    // =======================
-    mm.add("(max-width: 768px)", () => {
-      const tl = gsap.timeline();
-
-      if (open) {
-        // Animasi saat open = true
-        tl.fromTo(
-          ELEMENTS_TO_FADE,
+    if (open) {
+      tl.set(panel, { autoAlpha: 1 })
+        .fromTo(
+          panel,
+          { clipPath: "inset(100% 0% 0% 0% round 12px)" },
+          { clipPath: "inset(0% 0% 0% 0% round 12px)", duration: 0.9 },
+        )
+        .to(".globe", { opacity: 0.2, duration: 0.9 }, 0)
+        .fromTo(
+          items,
+          { y: 30, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-          },
-          {
-            opacity: 0,
-            duration: 0.5,
-            ease: "sine.out",
-            zIndex: -5,
-            stagger: {
-              each: 0.5,
-              from: "center",
-            },
-          },
-          0,
-        );
-
-        // if (navbar) {
-        //   tl.fromTo(
-        //     navbar,
-        //     {
-        //       y: 0,
-        //       opacity: 1,
-        //     },
-        //     {
-        //       y: -300,
-        //       opacity: 0,
-        //       duration: 1,
-        //       ease: "power3.out",
-        //       delay: 0.8,
-        //     },
-        //     "<=0.5",
-        //   );
-        // }
-
-        tl.to(
-          projectRef.current,
-          {
-            x: -5,
-            opacity: 1,
-            duration: 0.8,
-            ease: "sine.out",
-          },
-          0.1,
-        );
-      } else {
-        // Animasi saat open = false (reset ke kondisi awal)
-        tl.fromTo(
-          ELEMENTS_TO_FADE,
-          {
-            opacity: 1,
-            zIndex: -5,
-          },
-          {
-            opacity: 1,
-            duration: 0.5,
-            ease: "sine.out",
-            zIndex: 5,
-            stagger: {
-              each: 0.2,
-              from: "center",
-            },
-          },
-          0,
-        );
-
-        // if (navbar) {
-        //   tl.to(
-        //     navbar,
-        //     {
-        //       y: 0,
-        //       opacity: 1,
-        //       duration: 0.8,
-        //     },
-        //     "<=0.5",
-        //   );
-        // }
-
-        tl.to(
-          projectRef.current,
-          {
-            x: 1500,
-            opacity: 0,
-            duration: 0.8,
-            ease: "sine.out",
-          },
-          0.1,
-        );
-      }
-    });
-
-    // =======================
-    // TABLET (769px - 1024px)
-    // =======================
-    mm.add("(min-width: 769px) and (max-width: 1024px)", () => {
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: appRef.current,
-          start: "top top",
-          end: "+=600",
-          pin: true,
-          scrub: true,
-        },
-      });
-
-      // if (navbar) {
-      //   tl.fromTo(
-      //     navbar,
-      //     {
-      //       y: 0,
-      //       opacity: 1,
-      //     },
-      //     {
-      //       y: -300,
-      //       opacity: 0,
-      //       duration: 1,
-      //       ease: "power3.out",
-      //       delay: 0.8,
-      //     },
-      //     0,
-      //   );
-      // }
-
-      tl.fromTo(
-        ELEMENTS_TO_FADE,
-        {
-          y: 0,
-          opacity: 1,
-        },
-        {
-          y: 200,
-          opacity: 0,
-          zIndex: 10,
-          duration: 0.5,
-          ease: "power3.out",
-          stagger: {
-            each: 0.5,
-            from: "center",
-          },
-        },
-        0,
-      );
-      tl.to(
-        "#black-hole",
-        {
-          scale: 1.2,
-          opacity: 0.5,
-          ease: "power2.inOut",
-        },
-        0,
-      );
-
-      tl.to(
-        ".globe",
-        {
-          y: -20,
-          opacity: 0.5,
-          ease: "power2.inOut",
-        },
-        0,
-      );
-
-      tl.to(
-        projectRef.current,
-        {
-          x: -5,
-          opacity: 1,
-          duration: 1,
-          ease: "power2.out",
-        },
-        0.3,
-      );
-    });
-
-    // =======================
-    // DESKTOP (min-width: 1025px)
-    // =======================
-    mm.add("(min-width: 1025px)", () => {
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: appRef.current,
-          start: "top top",
-          end: "+=600",
-          pin: true,
-          scrub: true,
-        },
-      });
-      if (navbar) {
-        tl.fromTo(
-          navbar,
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.8,
-          },
-          {
-            y: -300,
-            opacity: 0,
-            duration: 1,
+            duration: 0.7,
+            stagger: 0.06,
             ease: "power3.out",
-            delay: 0.8,
           },
-          0,
+          "-=0.4",
         );
-      }
+    } else {
+      tl.to(panel, {
+        clipPath: "inset(0% 0% 100% 0% round 12px)",
+        duration: 0.7,
+      })
+        .to(".globe", { opacity: 1, duration: 0.7 }, 0)
+        .set(panel, { autoAlpha: 0 });
+    }
 
-      tl.fromTo(
-        ELEMENTS_TO_FADE,
-        {
-          y: 0,
-          opacity: 1,
-        },
-        {
-          y: 200,
-          opacity: 0,
-          zIndex: 10,
-          duration: 0.5,
-          ease: "sine.out",
-          stagger: {
-            each: 0.3,
-            from: "end",
-          },
-        },
-        0,
-      );
-
-      tl.to(
-        "#black-hole",
-        {
-          opacity: 0.6,
-          scale: 1,
-          ease: "power2.inOut",
-        },
-        0,
-      );
-
-      tl.to(
-        ".globe",
-        {
-          y: -25,
-          opacity: 0.6,
-          ease: "power2.inOut",
-        },
-        0,
-      );
-
-      tl.to(
-        projectRef.current,
-        {
-          x: -10,
-          opacity: 1,
-          duration: 1,
-          ease: "power2.out",
-        },
-        0,
-      );
-    });
-
-    // Cleanup on unmount
     return () => {
-      mm.kill(); // bunuh semua media query listeners & ScrollTrigger
+      tl.kill();
     };
-  }, [appRef, projectRef, status, open]);
+  }, [open, projectRef]);
+
+  // tombol Esc menutup panel
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, setOpen]);
 };

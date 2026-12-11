@@ -1,9 +1,8 @@
-// components/RecentWork.tsx
 "use client";
 import { useSetAtom } from "jotai";
 import Image from "next/image";
 import { tooltipsText, tooltipsVisisble } from "../hooks/context";
-import { useHandleScrollToBottom } from "../hooks/useScrollByClick";
+import { useOpenPorto } from "../hooks/use-revele-animate-condion";
 import { ScrambleText } from "./ui/scrumble-text";
 
 const RecentWork = () => {
@@ -14,30 +13,34 @@ const RecentWork = () => {
     setContent(text);
     setVisible(true);
   };
-
   const hideTooltip = () => setVisible(false);
+  const { setOpen: setOpenPorto } = useOpenPorto();
 
   return (
     <div
-      onClick={() => useHandleScrollToBottom()}
+      onClick={() => setOpenPorto(true)}
       style={{ transform: `translateY(300px)` }}
-      className="item w-30 sm:w-55 ms-2 flex h-20 cursor-pointer flex-col space-y-2 text-sm sm:h-40"
+      // lebar diatur supaya tingginya sama dengan navigasi lingkaran di kanan
+      className="item flex w-32 cursor-pointer flex-col gap-1.5 md:w-40 md:gap-2 lg:w-44"
     >
       <ScrambleText
         text="RECENT WORK"
-        speed={0.9}
         onMouseEnter={() => showTooltip("Scroll to see more")}
         onMouseLeave={hideTooltip}
-        className="block -translate-y-7 font-medium tracking-widest sm:text-lg"
+        className="text-label tracking-widest"
       />
-      <Image
-        src="/image/work.png"
-        fill
-        alt="project"
-        className="h-full w-full rounded-md border border-white object-cover object-left"
-        onMouseEnter={() => showTooltip("Preview Project")}
-        onMouseLeave={hideTooltip}
-      />
+
+      <div className="relative aspect-[3/2] w-full overflow-hidden rounded-md border border-white">
+        <Image
+          src="/image/work.png"
+          fill
+          sizes="(min-width: 1024px) 11rem, (min-width: 768px) 10rem, 8rem"
+          alt="project"
+          className="object-cover object-left"
+          onMouseEnter={() => showTooltip("Preview Project")}
+          onMouseLeave={hideTooltip}
+        />
+      </div>
     </div>
   );
 };

@@ -1,40 +1,30 @@
 "use client";
 
-import React, { useCallback } from "react";
 import { useHandleTheme } from "@/app/hooks/use-handle-theme";
-import { themeOption } from "@/app/libs/Index";
 import { themeOptionsButton } from "@/app/data/theme";
 
+// Tab pilih tema yang menempel di tepi kiri bingkai (bingkai ada di inset-3 = 12px).
+// Sudut cekung atas & bawah dibuat di globals.css (.theme-tab).
 const OptionColor = () => {
   const { setHandleTheme, theme } = useHandleTheme();
-
-  const handleClick = useCallback(
-    (newTheme: themeOption) => {
-      setHandleTheme(newTheme);
-    },
-    [setHandleTheme],
-  );
 
   return (
     <div
       id="option-color"
-      className="absolute -left-0.5 top-[48%] z-50 flex h-7 w-14 -translate-y-1/2 rotate-90 items-center justify-center space-x-2 rounded-t-md bg-[var(--bg-primary)] px-2 md:left-0"
+      className="theme-tab fixed top-1/2 left-3 z-50 flex -translate-y-1/2 flex-col items-center gap-2.5 rounded-r-md bg-(--bg-primary) px-1.5 py-3"
     >
       {themeOptionsButton.map(({ id, color }) => (
-        <React.Fragment key={id}>
-          <input
-            type="radio"
-            id={id}
-            name="theme"
-            className="hidden"
-            onChange={() => handleClick(id)}
-          />
-          <label
-            htmlFor={id}
-            style={{ backgroundColor: color }}
-            className={`radio ${theme === id ? "border-primary" : "border-none"}`}
-          />
-        </React.Fragment>
+        <button
+          key={id}
+          aria-label={`Tema ${id}`}
+          onClick={(e) => setHandleTheme(id, e)}
+          style={{ backgroundColor: color }}
+          className={`size-2.5 cursor-pointer rounded-full transition-[outline-color] ${
+            theme === id
+              ? "outline outline-offset-2 outline-white"
+              : "outline outline-offset-2 outline-transparent hover:outline-white/40"
+          }`}
+        />
       ))}
     </div>
   );

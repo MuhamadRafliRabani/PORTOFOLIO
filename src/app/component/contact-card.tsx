@@ -1,61 +1,45 @@
-import React from "react";
-import CardLayout from "./card-layout";
-import { Instagram, Linkedin, Mail, ShoppingBag, Youtube } from "lucide-react";
-import { ScrambleText } from "./ui/scrumble-text";
 import Link from "next/link";
+import { Instagram, Linkedin, Mail, Youtube } from "lucide-react";
+import CardLayout from "./card-layout";
+import { ScrambleText } from "./ui/scrumble-text";
 import { handelCopyEmail } from "../libs/copy-email";
+
+const socials = [
+  { name: "LINKEDIN", Icon: Linkedin, wide: false },
+  { name: "INSTAGRAM", Icon: Instagram, wide: false },
+  { name: "YOUTUBE", Icon: Youtube, wide: true },
+];
 
 const ContactCard = () => {
   return (
-    <CardLayout
-      id="contact-card"
-      className="GT-america border-primary card-info translate-y-100 max-w-70 sm:max-w-90 relative inline-block h-fit space-y-2 rounded-lg border p-4 uppercase tracking-wider opacity-0 shadow-sm"
-    >
-      <p className="sm:text-md block text-sm">CONTACT</p>
-      <form action="">
-        <Link
-          href="https://mail.google.com/mail/u/0/#inbox?compose=new"
-          className="mb-2.5 flex items-center gap-2 border-b border-[#dbdbdb] pb-2 text-xs"
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={handelCopyEmail}
-        >
-          <Mail className="size-3 sm:size-5 xl:size-4" />
-          <ScrambleText
-            text="MUHAMADRAFLIRABANI@GMAIL.COM"
-            className="text-xs tracking-wider sm:text-base xl:text-sm"
-            speed={0.9}
-          />
-        </Link>
+    <CardLayout id="contact-card" className="text-label">
+      <p className="mb-3">CONTACT</p>
 
-        <div className="flex flex-wrap items-center justify-center gap-2">
-          <div className="border-second flex grow basis-1/3 items-center space-x-2 rounded-md border p-3">
-            <Linkedin className="size-3 sm:size-5 xl:size-4" />
-            <ScrambleText
-              text="LINKEDIN"
-              className="mx-auto text-xs sm:text-base xl:text-sm"
-              speed={0.9}
-            />
-          </div>
-          <div className="border-second flex grow basis-1/3 items-center space-x-2 rounded-md border p-3 text-xs">
-            <Instagram className="size-3 sm:size-5 xl:size-4" />
-            <ScrambleText
-              text="INSTAGRAM"
-              className="mx-auto text-xs sm:text-base xl:text-sm"
-              speed={0.9}
-            />
-          </div>
-          <div className="border-second flex basis-full items-center justify-between space-x-2 rounded-md border p-3 text-xs">
-            <Youtube className="size-4 sm:size-6 xl:size-5" />
+      <Link
+        href="https://mail.google.com/mail/u/0/#inbox?compose=new"
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={handelCopyEmail}
+        className="mb-3 flex items-center gap-2 border-b border-current pb-2"
+      >
+        <Mail className="size-4 shrink-0" />
+        <ScrambleText
+          text="MUHAMADRAFLIRABANI@GMAIL.COM"
+          className="truncate"
+        />
+      </Link>
 
-            <ScrambleText
-              text="YOUTUBE"
-              className="mx-auto text-xs sm:text-base xl:text-sm"
-              speed={0.9}
-            />
+      <div className="grid grid-cols-2 gap-2">
+        {socials.map(({ name, Icon, wide }) => (
+          <div
+            key={name}
+            className={`flex items-center gap-2 rounded-md border p-2.5 md:p-3 ${wide ? "col-span-2" : ""}`}
+          >
+            <Icon className="size-4 shrink-0" />
+            <ScrambleText text={name} className="mx-auto" />
           </div>
-        </div>
-      </form>
+        ))}
+      </div>
     </CardLayout>
   );
 };

@@ -6,55 +6,59 @@ import { portpfolio } from "@/app/data/portofolio";
 const CardPorto = ({ data }: { data: (typeof portpfolio)[0] }) => {
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
-  const handleMouseEnter = () => {
+  // video diputar saat kursor di atasnya
+  const play = () => {
     const video = videoRef.current;
-    if (video) {
-      video.currentTime = 0;
-      video.play().catch(() => {});
-    }
+    if (!video) return;
+    video.currentTime = 0;
+    video.play().catch(() => {});
   };
 
-  const handleMouseLeave = () => {
+  const stop = () => {
     const video = videoRef.current;
-    if (video) {
-      video.pause();
-      video.currentTime = 0;
-    }
+    if (!video) return;
+    video.pause();
+    video.currentTime = 0;
   };
 
   return (
-    <div className="sm:p-4.5 h-full w-full space-y-3 p-3.5 sm:space-y-5">
-      <div className="flex h-[11%] items-center justify-between text-xs">
+    <div className="flex flex-col gap-3 p-3.5 md:gap-4 md:p-5">
+      {/* info singkat */}
+      <div className="flex items-start justify-between gap-4">
         {data.description.map((item, index) => (
-          <p key={index} className="opacity-70 sm:text-base">
-            {item.name}:{" "}
-            <span className="block text-[11px] sm:text-sm">{item.value}</span>
+          <p key={index} className="text-caption">
+            <span className="opacity-70">{item.name}:</span>
+            <span className="text-label block">{item.value}</span>
           </p>
         ))}
       </div>
+
+      {/* preview video, rasio 16:9 di semua layar */}
       <Link
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
         href={data.website.link}
         target="_blank"
         rel="noopener noreferrer"
-        className="h-3/5 bg-fuchsia-500"
+        onMouseEnter={play}
+        onMouseLeave={stop}
+        className="block"
       >
         <video
           ref={videoRef}
           src={"/videos/" + data.video}
           muted
+          playsInline
           preload="metadata"
-          className="h-[65%] w-full rounded-md object-fill"
-        />{" "}
+          className="aspect-video max-h-[50svh] w-full rounded-md object-cover"
+        />
       </Link>
-      <div className="h-[15%] pt-3 text-xs sm:pt-4 sm:text-base">
-        <h3>WEBSITE:</h3>
+
+      <div className="text-label">
+        <h3 className="opacity-70">WEBSITE:</h3>
         <Link
           href={data.website.link}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-sx cursor-pointer underline sm:text-sm"
+          className="underline"
         >
           {data.website.name}
         </Link>

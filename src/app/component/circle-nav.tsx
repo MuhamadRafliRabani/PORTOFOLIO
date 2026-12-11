@@ -3,52 +3,54 @@
 import { useRef } from "react";
 import { ScrambleText } from "./ui/scrumble-text";
 import useHandleOpen from "../hooks/use-handle-open";
-import { useHandleScrollToBottom } from "../hooks/useScrollByClick";
 import { useOpenPorto } from "../hooks/use-revele-animate-condion";
 
+/*
+ * Navigasi lingkaran, disusun sebagai grid 3x3:
+ *
+ *            INDEX
+ *   WORK    (  •  )   ABOUT
+ *           CONTACT
+ *
+ * Karena label ikut dihitung dalam lebar grid, tepi kanan ABOUT
+ * sejajar dengan tepi layar, sama seperti Recent Work di kiri.
+ */
 const CircleNav = () => {
   const { handleOpen, isOpen } = useHandleOpen();
-  const { isOpen: isOpenPorto } = useOpenPorto();
-  const rotateRef = useRef<HTMLSpanElement>(null);
+  const { setOpen: setOpenPorto } = useOpenPorto();
+  const dotRef = useRef<HTMLSpanElement>(null);
 
   const rotateTo = (deg: number) => {
-    if (rotateRef.current) {
-      rotateRef.current.style.transform = `rotate(${deg}deg)`;
-      rotateRef.current.style.transition = "transform 0.5s ease-in-out";
-    }
+    if (!dotRef.current) return;
+    dotRef.current.style.transition = "transform 0.5s ease-in-out";
+    dotRef.current.style.transform = `rotate(${deg}deg)`;
   };
 
   const navItems = [
     {
       text: "INDEX",
-      position: "bottom-[95%] md:bottom-full left-1/2 -translate-x-1/2",
+      cell: "col-start-2 row-start-1",
       angle: 360,
       action: () => window.location.reload(),
     },
     {
       text: "WORK",
-      position: "right-[95%] md:right-full top-1/2 -translate-y-1/2",
+      cell: "col-start-1 row-start-2 justify-self-end",
       angle: 270,
       action: () => {
-        if (window.innerWidth <= 768) {
-          isOpenPorto(true);
-        } else {
-          useHandleScrollToBottom();
-        }
-        if (isOpen.name === isOpen.name && isOpen.open) {
-          handleOpen(isOpen.name);
-        }
+        setOpenPorto(true);
+        if (isOpen.open) handleOpen(isOpen.name); // tutup kartu yang terbuka
       },
     },
     {
       text: "ABOUT",
-      position: "left-[95%]  md:left-full top-1/2 -translate-y-1/2",
+      cell: "col-start-3 row-start-2 justify-self-start",
       angle: 90,
       action: () => handleOpen("about-card"),
     },
     {
       text: "CONTACT",
-      position: "top-[95%] left-1/2 top-full -translate-x-1/2",
+      cell: "col-start-2 row-start-3",
       angle: 180,
       action: () => handleOpen("contact-card"),
     },
@@ -57,33 +59,27 @@ const CircleNav = () => {
   return (
     <div
       style={{ transform: `translateY(300px)` }}
-      className="item z-99 relative mb-5 inline-block w-fit -translate-x-7 sm:-translate-x-12"
+      className="item relative z-20 grid grid-cols-[auto_auto_auto] grid-rows-[auto_auto_auto] place-items-center gap-1.5 md:gap-2"
     >
-      {/* Lingkaran navigasi */}
+      {/* lingkaran + titik penunjuk */}
       <span
         id="circle-nav"
-        className="border-primary size-16.5 sm:size-23 relative m-3.5 flex items-center justify-center rounded-full border"
+        className="border-primary size-18 md:size-22 relative col-start-2 row-start-2 rounded-full border lg:size-24"
       >
-        <span
-          ref={rotateRef}
-          className="size-10/11 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
-        >
-          {/* DOT */}
+        <span ref={dotRef} className="absolute inset-1">
           <span className="bg-primary absolute left-1/2 top-0 size-2 -translate-x-1/2 rounded-full" />
         </span>
       </span>
 
-      {/* ScrambleText Items */}
-      {navItems.map(({ text, position, angle, action }) => (
+      {navItems.map(({ text, cell, angle, action }) => (
         <ScrambleText
           key={text}
           text={text}
-          speed={0.9}
           onClick={() => {
             rotateTo(angle);
             action();
           }}
-          className={`absolute ${position} z-70 text-sx sm:text-md cursor-pointer font-extralight tracking-wider`}
+          className={`${cell} text-label cursor-pointer tracking-widest`}
         />
       ))}
     </div>

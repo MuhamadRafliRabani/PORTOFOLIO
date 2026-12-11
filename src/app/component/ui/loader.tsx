@@ -1,17 +1,16 @@
 "use client";
-import { useEffect, useRef, useMemo, useCallback } from "react";
+import { useEffect, useRef, useMemo } from "react";
 import gsap from "gsap";
 import { ScrambleText } from "./scrumble-text";
 import { Plus } from "lucide-react";
 import { DataTheme } from "@/app/data/theme";
 import { useHandleTheme } from "@/app/hooks/use-handle-theme";
 import { useHandleMood } from "@/app/hooks/use-handle-mood";
-import { themeOption } from "@/app/libs/Index";
 import { useReveleAnimate } from "@/app/hooks/use-revele-animate";
 
 export default function MoodSelector() {
   const { theme, setHandleTheme } = useHandleTheme();
-  const { handleMoodChange, mood } = useHandleMood();
+  const { handleMoodChange } = useHandleMood();
   const svgRef = useRef<SVGSVGElement>(null);
   const knobRef = useRef<SVGSVGElement>(null);
   const circleRef = useRef<SVGCircleElement | null>(null);
@@ -32,28 +31,17 @@ export default function MoodSelector() {
     }
   }, [dataTheme]);
 
-  const handleClick = useCallback(
-    (newTheme: themeOption) => {
-      setHandleTheme(newTheme);
-    },
-    [theme],
-  );
-
-  const currentMood = mood === "false";
-
   return (
     <div className="mood-selector z-9999 fixed inset-0 flex min-h-screen w-screen items-center justify-center gap-0">
-      <div className="grid-rows-[1fr 50px] z-60 mt-15 absolute inset-0 grid h-svh min-h-screen w-screen place-content-center justify-items-center gap-5">
-        {/* Mode Selection */}
-        <div
-          className={`relative transform-gpu transition-all duration-300 ease-in-out ${currentMood ? "scale-100 opacity-100" : "scale-0 opacity-0"}`}
-        >
+      {/* Isi loader: jam pemilih tema + ajakan + tombol */}
+      <div className="mood-panel absolute inset-0 z-60 flex flex-col items-center justify-center gap-6 px-6">
+        <div className="relative mt-10">
           <svg
             width="575"
             height="575"
             viewBox="0 0 575 575"
             fill="none"
-            className="size-65 container-svg mt-8 rounded-full"
+            className="container-svg size-56 rounded-full md:size-64"
             xmlns="http://www.w3.org/2000/svg"
             opacity={0}
             ref={svgRef}
@@ -263,38 +251,35 @@ export default function MoodSelector() {
             <button
               key={i}
               style={{ opacity: 0, scale: 0 }}
-              className={`option-color ${mode.className} h-fit w-fit cursor-pointer uppercase tracking-wider transition-opacity ${
-                theme === mode?.name ? "opacity-100" : "opacity-70"
+              className={`option-color ${mode.className} GT-america text-caption cursor-pointer uppercase tracking-widest transition-opacity ${
+                theme === mode?.name ? "opacity-100" : "opacity-60 hover:opacity-100"
               }`}
-              onClick={() => handleClick(mode.name)}
+              onClick={(e) => setHandleTheme(mode.name, e)}
             >
-              <span
-                className={`mx-auto block size-2.5 rounded-full border ${
-                  theme === mode?.name
-                    ? "border-none bg-red-500"
-                    : "border-[var(--bg-secondary)] bg-transparent"
-                }`}
-              />
-              <ScrambleText
-                text={mode.name}
-                speed={0.9}
-                className="tracking-wide"
-              />
+              {/* kemiringan di elemen dalam, karena elemen luar dianimasikan GSAP */}
+              <span className={`flex flex-col items-center gap-1.5 ${mode.tilt}`}>
+                <span
+                  className={`block size-2 rounded-full border ${
+                    theme === mode?.name
+                      ? "border-none bg-red-500"
+                      : "border-[var(--bg-secondary)] bg-transparent"
+                  }`}
+                />
+                <ScrambleText text={mode.name} />
+              </span>
             </button>
           ))}
 
           <ScrambleText
             text="Connecting to the database..."
             style={{ opacity: 0 }}
-            speed={0.9}
-            duration={1}
-            className="status GT-america -translate-1/2 fixed left-1/2 top-1/2 whitespace-nowrap text-xs"
+            className="status GT-america text-caption fixed top-1/2 left-1/2 -translate-1/2 whitespace-nowrap uppercase tracking-widest"
           />
         </div>
 
         <p
           style={{ transform: `scaleY(0)` }}
-          className="cta min-w-3xs ms-2 tracking-wider"
+          className="cta text-label text-center uppercase tracking-widest"
         >
           SET THE MOOD THAT MATCHES WITH YOUR VIBE
         </p>
@@ -302,11 +287,12 @@ export default function MoodSelector() {
         <button
           onClick={() => handleMoodChange("true")}
           style={{ transform: `scaleY(0)` }}
-          className={`cta ${theme === "spring" ? "bg-[#dedede] text-[#161616]" : "bg-secondary text-primary"} mx-auto my-auto flex h-8 w-fit cursor-pointer items-center justify-center gap-1.5 rounded-full py-1 pe-2 ps-4 text-[15px]/[7px] font-medium tracking-wide`}
+          // teks memakai warna latar tema, jadi selalu kontras dengan tombolnya
+          className="cta GT-america text-label flex h-10 cursor-pointer items-center gap-3 rounded-full bg-(--bg-secondary) ps-5 pe-1.5 tracking-widest text-(--bg-background)"
         >
-          <ScrambleText speed={25} text="SET MOOD" className="tracking-wider" />
-          <span className="flex size-fit rounded-full bg-red-400">
-            <Plus />
+          <ScrambleText text="SET MOOD" />
+          <span className="flex size-7 items-center justify-center rounded-full bg-red-500 text-white">
+            <Plus className="size-4" />
           </span>
         </button>
 

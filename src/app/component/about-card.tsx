@@ -3,22 +3,20 @@ import CardLayout from "./card-layout";
 
 const AboutCard = () => {
   return (
-    <CardLayout
-      id="about-card"
-      className="GT-america border-primary card-info translate-y-100 sm:max-w-75 xl:max-w-65 relative ms-auto inline-block h-full max-w-60 space-y-2 rounded-lg border p-4 uppercase tracking-wider opacity-0 shadow-sm sm:h-full"
-    >
+    <CardLayout id="about-card">
       <Image
         src="/image/profil.jpg"
-        className="sm:size-19 xl:size-18 absolute -left-5 -top-5 z-40 size-16 rounded-full border border-white object-cover object-top"
-        width={64}
-        height={64}
-        alt="PROFIL IMAGE"
+        className="md:size-18 absolute -left-4 -top-6 size-16 rounded-full border border-white object-cover object-top"
+        width={72}
+        height={72}
+        alt="Foto profil"
       />
 
-      <p className="text-primary pt-10 text-xs sm:pt-14 sm:text-lg xl:text-sm">
+      <p className="text-label pt-10 font-medium md:pt-12">
         MUHAMAD RAFLI RABANI
       </p>
-      <div className="text-xxs space-y-1.5 font-medium sm:text-sm xl:text-xs">
+
+      <div className="text-caption mt-3 space-y-2 leading-relaxed">
         <p>Combining design expertise with Webflow development.</p>
         <p>
           Specialized in crafting experience-driven websites that stand out

@@ -4,6 +4,7 @@ import AboutCard from "../about-card";
 import ContactCard from "../contact-card";
 import { useAnimateCard } from "@/app/hooks/use-animate-info-card";
 
+// Tempat kartu About & Contact: menempel tepat di atas navigasi lingkaran (kanan bawah).
 const AnimateInformationCard = () => {
   const container = useRef(null);
   useAnimateCard(container);
@@ -11,7 +12,7 @@ const AnimateInformationCard = () => {
   return (
     <div
       ref={container}
-      className="sm:h-100 xl:h-90 absolute -top-[300%] right-0 z-10 h-80 w-auto"
+      className="absolute right-0 bottom-full z-10 mb-4 w-[min(22rem,calc(100vw-3rem))]"
     >
       <AboutCard />
       <ContactCard />
