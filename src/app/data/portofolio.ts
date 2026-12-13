@@ -27,7 +27,7 @@ export const portfolio: ProjectInfo[] = [
       },
       {
         name: "TECHSTACK",
-        value: "LARAVEL + N8N", // TODO: cek stack frontend Mahalu Spa
+        value: "LARAVEL + NEXT.JS + N8N", // TODO: cek stack frontend Mahalu Spa
       },
     ],
     website: {

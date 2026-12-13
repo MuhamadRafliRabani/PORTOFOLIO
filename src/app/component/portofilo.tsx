@@ -21,7 +21,7 @@ type PortofiloProps = {
  */
 
 const getStack = (p: (typeof portfolio)[0]) =>
-  p.description.find((d) => d.name === "TACKSTACK")?.value ?? "";
+  p.description.find((d) => d.name === "TECHSTACK")?.value ?? "";
 const getAuthor = (p: (typeof portfolio)[0]) => p.description[0]?.value ?? "";
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -32,6 +32,20 @@ const Portofilo = ({ projectRef }: PortofiloProps) => {
   const preview = useRef<HTMLDivElement>(null);
   const list = useRef<HTMLUListElement>(null);
   const videos = useRef<(HTMLVideoElement | null)[]>([]);
+  // tooltip teks penuh untuk kolom stack yang terpotong (elipsis)
+  const [tip, setTip] = useState<{ text: string; x: number; y: number } | null>(
+    null,
+  );
+
+  const showTip = (e: React.MouseEvent<HTMLElement>, text: string) => {
+    const el = e.currentTarget;
+    const panel = projectRef.current;
+    // hanya kalau teksnya benar-benar terpotong
+    if (!panel || el.scrollWidth <= el.clientWidth) return;
+    const r = el.getBoundingClientRect();
+    const p = panel.getBoundingClientRect();
+    setTip({ text, x: r.left - p.left, y: r.top - p.top });
+  };
 
   // apakah perangkat punya kursor (desktop) atau layar sentuh (HP/tablet)
   useEffect(() => {
@@ -142,6 +156,7 @@ const Portofilo = ({ projectRef }: PortofiloProps) => {
 
   const handleClose = () => {
     setActive(null);
+    setTip(null);
     setOpen(false);
   };
 
@@ -173,6 +188,7 @@ const Portofilo = ({ projectRef }: PortofiloProps) => {
             "linear-gradient(to bottom, transparent, black 12px, black calc(100% - 24px), transparent)",
         }}
         onMouseLeave={() => canHover && setActive(null)}
+        onScroll={() => setTip(null)}
       >
         {portfolio.map((project, i) => {
           const isActive = active === i;
@@ -206,7 +222,11 @@ const Portofilo = ({ projectRef }: PortofiloProps) => {
                 <span className="text-label hidden truncate opacity-70 md:block">
                   {project.website.name}
                 </span>
-                <span className="text-label hidden truncate opacity-70 md:block">
+                <span
+                  onMouseEnter={(e) => showTip(e, getStack(project))}
+                  onMouseLeave={() => setTip(null)}
+                  className="text-label hidden truncate opacity-70 md:block"
+                >
                   {getStack(project)}
                 </span>
 
@@ -274,6 +294,20 @@ const Portofilo = ({ projectRef }: PortofiloProps) => {
               }`}
             />
           ))}
+        </div>
+      )}
+
+      {/*
+        Tooltip stack: di luar <ul> supaya tidak terpotong oleh scroll & mask daftar.
+        Posisinya tepat di atas teks yang di-hover.
+      */}
+      {tip && (
+        <div
+          role="tooltip"
+          style={{ left: tip.x, top: tip.y }}
+          className="card-info text-caption pointer-events-none absolute z-20 max-w-[20rem] -translate-y-[calc(100%+0.5rem)] rounded-md px-3 py-2 uppercase tracking-wider shadow-lg"
+        >
+          {tip.text}
         </div>
       )}
 
