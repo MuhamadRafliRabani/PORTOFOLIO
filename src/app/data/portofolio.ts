@@ -1,24 +1,76 @@
 import { ProjectInfo } from "../libs/Index";
 
-// https://www.ourastore.com/id-id/mobile-legends?r=undefined
-
-export const portpfolio: ProjectInfo[] = [
+export const portfolio: ProjectInfo[] = [
   {
     description: [
       {
         name: "DEVELOPMENT BY",
-        value: "Petsgolden Team",
+        value: "MUHAMAD RAFLI RABANI",
       },
       {
-        name: "TACKSTACK",
-        value: "CODIGNITER + JQUERY",
+        name: "TECHSTACK",
+        value: "LARAVEL + NEXT.JS",
       },
     ],
     website: {
-      name: "Patja Arta Niaga (PAN)",
+      name: "Langitlangit.id",
+      link: "https://langitlangit.id",
+    },
+    video: "langitlangit.mp4",
+    project_web: "Sistem Manajemen Proyek Konstruksi",
+  },
+  {
+    description: [
+      {
+        name: "DEVELOPMENT BY",
+        value: "MUHAMAD RAFLI RABANI",
+      },
+      {
+        name: "TECHSTACK",
+        value: "LARAVEL + N8N", // TODO: cek stack frontend Mahalu Spa
+      },
+    ],
+    website: {
+      name: "Grup Mahalu (Spa)",
+      link: "#", // TODO: isi link live
+    },
+    video: "mahalu-spa.mp4",
+    project_web: "Sistem Booking Mahalu Spa",
+  },
+  {
+    description: [
+      {
+        name: "DEVELOPMENT BY",
+        value: "MUHAMAD RAFLI RABANI",
+      },
+      {
+        name: "TECHSTACK",
+        value: "NUXT.JS + GRAPHQL + LARAVEL + POSTGRESQL",
+      },
+    ],
+    website: {
+      name: "Mahalu Studio",
+      link: "#", // TODO: isi link live
+    },
+    video: "mahalu-studio.mp4",
+    project_web: "Sistem Manajemen Bisnis Mahalu Studio",
+  },
+  {
+    description: [
+      {
+        name: "DEVELOPMENT BY",
+        value: "MUHAMAD RAFLI RABANI",
+      },
+      {
+        name: "TECHSTACK",
+        value: "TODO", // TODO: stack ERP PAN belum tercantum di CV
+      },
+    ],
+    website: {
+      name: "Pantja Arta Niaga (PAN)",
       link: "https://pandemo.demoproyek.com/dashboard",
     },
-    video: "dpxstore.mp4",
+    video: "pan-erp.mp4",
     project_web: "Sistem ERP",
   },
   {
@@ -28,8 +80,8 @@ export const portpfolio: ProjectInfo[] = [
         value: "MUHAMAD RAFLI RABANI",
       },
       {
-        name: "TACKSTACK",
-        value: "LARAVEL 12 + REACT",
+        name: "TECHSTACK",
+        value: "LARAVEL + REACT (INERTIA.JS)",
       },
     ],
     website: {
@@ -37,42 +89,6 @@ export const portpfolio: ProjectInfo[] = [
       link: "https://dpxstore.id/",
     },
     video: "dpxstore.mp4",
-    project_web: "PPOB",
-  },
-  {
-    description: [
-      {
-        name: "DEVELOPMENT BY",
-        value: "MUHAMAD RAFLI RABANI",
-      },
-      {
-        name: "TACKSTACK",
-        value: "NEXT JS + GSAP",
-      },
-    ],
-    website: {
-      name: "Xavier Bostton",
-      link: "https://xavier-boston.vercel.app/",
-    },
-    video: "xavier-bostton.mp4",
-    project_web: "Portofolio",
-  },
-  {
-    description: [
-      {
-        name: "DEVELOPMENT BY",
-        value: "MUHAMAD RAFLI RABANI",
-      },
-      {
-        name: "TACKSTACK",
-        value: "NEXT JS",
-      },
-    ],
-    website: {
-      name: "ANFLIX",
-      link: "https://anflix.vercel.app/",
-    },
-    video: "Anflix.mp4",
-    project_web: "Library Anime",
+    project_web: "Aplikasi PPOB",
   },
 ];

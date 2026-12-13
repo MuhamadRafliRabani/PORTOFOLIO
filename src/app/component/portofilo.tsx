@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ArrowUpRight, X } from "lucide-react";
-import { portpfolio } from "../data/portofolio";
+import { portfolio } from "../data/portofolio";
 import { useOpenPorto } from "../hooks/use-revele-animate-condion";
 import { ScrambleText } from "./ui/scrumble-text";
 
@@ -20,9 +20,9 @@ type PortofiloProps = {
  * HP (layar sentuh)    : ketuk baris → video terbuka di bawah baris + link website
  */
 
-const getStack = (p: (typeof portpfolio)[0]) =>
+const getStack = (p: (typeof portfolio)[0]) =>
   p.description.find((d) => d.name === "TACKSTACK")?.value ?? "";
-const getAuthor = (p: (typeof portpfolio)[0]) => p.description[0]?.value ?? "";
+const getAuthor = (p: (typeof portfolio)[0]) => p.description[0]?.value ?? "";
 const pad = (n: number) => String(n).padStart(2, "0");
 
 const Portofilo = ({ projectRef }: PortofiloProps) => {
@@ -118,7 +118,7 @@ const Portofilo = ({ projectRef }: PortofiloProps) => {
   const handleRowClick = (index: number) => {
     if (canHover) {
       window.open(
-        portpfolio[index].website.link,
+        portfolio[index].website.link,
         "_blank",
         "noopener,noreferrer",
       );
@@ -156,7 +156,7 @@ const Portofilo = ({ projectRef }: PortofiloProps) => {
       {/* judul section */}
       <header className="text-label border-current/30 flex items-end justify-between border-b pb-3 tracking-widest">
         <ScrambleText text="SELECTED WORK" />
-        <span>({pad(portpfolio.length)})</span>
+        <span>({pad(portfolio.length)})</span>
       </header>
 
       {/*
@@ -174,7 +174,7 @@ const Portofilo = ({ projectRef }: PortofiloProps) => {
         }}
         onMouseLeave={() => canHover && setActive(null)}
       >
-        {portpfolio.map((project, i) => {
+        {portfolio.map((project, i) => {
           const isActive = active === i;
           const dimmed = canHover && active !== null && !isActive;
 
@@ -258,7 +258,7 @@ const Portofilo = ({ projectRef }: PortofiloProps) => {
           style={{ opacity: 0, visibility: "hidden" }}
           className="pointer-events-none absolute left-0 top-0 z-10 aspect-video w-[min(26rem,32vw)] overflow-hidden rounded-lg shadow-2xl"
         >
-          {portpfolio.map((project, i) => (
+          {portfolio.map((project, i) => (
             <video
               key={project.website.link}
               ref={(el) => {
@@ -281,7 +281,7 @@ const Portofilo = ({ projectRef }: PortofiloProps) => {
       <footer className="text-label mt-4 flex items-center justify-between gap-4 tracking-widest">
         <span className="min-w-0 opacity-60">
           {active !== null
-            ? `BY ${getAuthor(portpfolio[active])}`
+            ? `BY ${getAuthor(portfolio[active])}`
             : canHover
               ? "HOVER A PROJECT"
               : "TAP A PROJECT"}
