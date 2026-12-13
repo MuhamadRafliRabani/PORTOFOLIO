@@ -5,7 +5,7 @@ const AboutCard = () => {
   return (
     <CardLayout id="about-card">
       <Image
-        src="/image/profil.jpg"
+        src="/image/profil-rabani.jpg"
         className="md:size-18 absolute -left-4 -top-6 size-16 rounded-full border border-white object-cover object-top"
         width={72}
         height={72}

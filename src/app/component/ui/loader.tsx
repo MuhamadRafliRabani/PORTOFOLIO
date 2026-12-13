@@ -259,6 +259,7 @@ export default function MoodSelector() {
               {/* kemiringan di elemen dalam, karena elemen luar dianimasikan GSAP */}
               <span className={`flex flex-col items-center gap-1.5 ${mode.tilt}`}>
                 <span
+                  data-theme-origin
                   className={`block size-2 rounded-full border ${
                     theme === mode?.name
                       ? "border-none bg-red-500"

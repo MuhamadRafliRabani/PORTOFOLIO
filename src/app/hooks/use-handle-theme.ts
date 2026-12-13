@@ -15,12 +15,39 @@ import { themeOption } from "../libs/Index";
 const DURATION = 1000;
 const EASE = "cubic-bezier(0.65, 0, 0.35, 1)";
 
-// titik awal lingkaran: posisi klik, atau tengah tombol kalau dipicu keyboard
+/*
+ * Titik awal lingkaran: tengah titik/bulatan tombol yang diklik
+ * (elemen [data-theme-origin], atau tombolnya sendiri).
+ * Sengaja tidak memakai posisi jari, karena di HP sentuhan jari tidak presisi.
+ */
 const getOrigin = (e?: MouseEvent<HTMLElement>) => {
   if (!e) return { x: 0, y: window.innerHeight }; // default: kiri bawah
-  if (e.clientX || e.clientY) return { x: e.clientX, y: e.clientY };
-  const r = e.currentTarget.getBoundingClientRect();
+  const target =
+    e.currentTarget.querySelector<HTMLElement>("[data-theme-origin]") ??
+    e.currentTarget;
+  const r = target.getBoundingClientRect();
   return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+};
+
+const isIOS = () =>
+  /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+  (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+/*
+ * Di Chrome Android, lapisan view transition juga menutupi area di bawah
+ * address bar (yang ada di atas layar), jadi koordinatnya bergeser sebesar
+ * tinggi address bar. Selisih itu = tinggi layar penuh (100lvh) - innerHeight.
+ * Di desktop selisihnya 0. Di iOS address bar ada di bawah, jadi tidak bergeser.
+ */
+const getSnapshotOffsetY = () => {
+  if (isIOS()) return 0;
+  const probe = document.createElement("div");
+  probe.style.cssText =
+    "position:fixed;top:0;left:0;width:0;height:100lvh;visibility:hidden;pointer-events:none";
+  document.body.appendChild(probe);
+  const lvh = probe.getBoundingClientRect().height;
+  probe.remove();
+  return Math.max(0, Math.round(lvh - window.innerHeight));
 };
 
 export const useHandleTheme = () => {
@@ -43,11 +70,16 @@ export const useHandleTheme = () => {
       return;
     }
 
-    const { x, y } = getOrigin(e);
+    // ukur sebelum transisi dimulai, saat tata letak masih normal
+    const origin = getOrigin(e);
+    const offsetY = getSnapshotOffsetY();
+    const x = origin.x;
+    const y = origin.y + offsetY;
+    const height = window.innerHeight + offsetY;
     // jari-jari = jarak ke sudut layar terjauh, supaya lingkaran menutupi semuanya
     const radius = Math.hypot(
       Math.max(x, window.innerWidth - x),
-      Math.max(y, window.innerHeight - y),
+      Math.max(y, height - y),
     );
 
     const transition = document.startViewTransition(apply);
