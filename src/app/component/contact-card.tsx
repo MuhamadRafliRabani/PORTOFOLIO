@@ -1,13 +1,28 @@
 import Link from "next/link";
-import { Instagram, Linkedin, Mail, Youtube } from "lucide-react";
+import { Github, Instagram, Linkedin, Mail } from "lucide-react";
 import CardLayout from "./card-layout";
 import { ScrambleText } from "./ui/scrumble-text";
 import { handelCopyEmail } from "../libs/copy-email";
 
 const socials = [
-  { name: "LINKEDIN", Icon: Linkedin, wide: false },
-  { name: "INSTAGRAM", Icon: Instagram, wide: false },
-  { name: "YOUTUBE", Icon: Youtube, wide: true },
+  {
+    name: "LINKEDIN",
+    Icon: Linkedin,
+    href: "https://www.linkedin.com/in/muhamad-rafli-rabani-a67205371/",
+    wide: false,
+  },
+  {
+    name: "INSTAGRAM",
+    Icon: Instagram,
+    href: "https://www.instagram.com/rabaniiifnc/",
+    wide: false,
+  },
+  {
+    name: "GITHUB",
+    Icon: Github,
+    href: "https://github.com/MuhamadRafliRabani",
+    wide: true,
+  },
 ];
 
 const ContactCard = () => {
@@ -30,14 +45,17 @@ const ContactCard = () => {
       </Link>
 
       <div className="grid grid-cols-2 gap-2">
-        {socials.map(({ name, Icon, wide }) => (
-          <div
+        {socials.map(({ name, Icon, href, wide }) => (
+          <a
             key={name}
-            className={`flex items-center gap-2 rounded-md border p-2.5 md:p-3 ${wide ? "col-span-2" : ""}`}
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`flex items-center gap-2 rounded-md border p-2.5 transition-opacity hover:opacity-70 md:p-3 ${wide ? "col-span-2" : ""}`}
           >
             <Icon className="size-4 shrink-0" />
             <ScrambleText text={name} className="mx-auto" />
-          </div>
+          </a>
         ))}
       </div>
     </CardLayout>

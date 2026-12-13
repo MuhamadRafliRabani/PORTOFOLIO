@@ -1,7 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
-    domains: ["placehold.co"], // Pastikan domain ada di sini
     remotePatterns: [
       {
         protocol: "https",
