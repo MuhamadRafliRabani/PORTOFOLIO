@@ -1,9 +1,9 @@
 "use client";
 import Link from "next/link";
 import { useRef } from "react";
-import { portpfolio } from "@/app/data/portofolio";
+import { ProjectInfo } from "@/app/libs/Index";
 
-const CardPorto = ({ data }: { data: (typeof portpfolio)[0] }) => {
+const CardPorto = ({ data }: { data: ProjectInfo }) => {
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
   // video diputar saat kursor di atasnya
