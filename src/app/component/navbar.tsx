@@ -13,8 +13,8 @@ const Navbar = () => {
       </div>
 
       <div className="flex items-center gap-2">
-        <span className="size-1.5 rounded-full bg-red-500 md:size-2" />
-        <ScrambleText text="AVAILABLE FOR WORK" className="whitespace-nowrap" />
+        <span className="size-1.5 rounded-full bg-green-500 md:size-2" />
+        <ScrambleText text="CURRENTLY EMPLOYED" className="whitespace-nowrap" />
       </div>
     </header>
   );
