@@ -26,7 +26,7 @@ export default function MoodSelector() {
       gsap.to(svgRef.current, {
         rotation: dataTheme?.deg,
         duration: 0.8,
-        ease: "back.out",
+        ease: "back.inOut",
       });
     }
   }, [dataTheme]);

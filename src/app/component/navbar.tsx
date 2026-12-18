@@ -9,7 +9,7 @@ const Navbar = () => {
     >
       <div className="flex items-center gap-4 md:gap-8">
         <AlignStartHorizontal className="size-6 -rotate-90 md:size-7" />
-        <ScrambleText text="RAFLI RABANI [NR]" className="whitespace-nowrap" />
+        <ScrambleText text="RAFLI RABANI [BI]" className="whitespace-nowrap" />
       </div>
 
       <div className="flex items-center gap-2">
