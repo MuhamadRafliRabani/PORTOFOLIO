@@ -14,7 +14,7 @@ export const portfolio: ProjectInfo[] = [
     ],
     website: {
       name: "Langitlangit.id",
-      link: "https://langitlangit.id",
+      link: "https://fe-demo-sistem-lala.vercel.app/dashboard/leads/report-leads",
     },
     video: "langitlangit.mp4",
     project_web: "Sistem Manajemen Proyek Konstruksi",
@@ -27,12 +27,12 @@ export const portfolio: ProjectInfo[] = [
       },
       {
         name: "TECHSTACK",
-        value: "LARAVEL + NEXT.JS + N8N", // TODO: cek stack frontend Mahalu Spa
+        value: "LARAVEL + N8N", // TODO: cek stack frontend Mahalu Spa
       },
     ],
     website: {
-      name: "Grup Mahalu (Spa)",
-      link: "#", // TODO: isi link live
+      name: "Mahalu Spa",
+      link: "https://fe-mahalu-spa.vercel.app",
     },
     video: "mahalu-spa.mp4",
     project_web: "Sistem Booking Mahalu Spa",
